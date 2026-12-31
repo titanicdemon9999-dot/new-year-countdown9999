@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090018">
+<title>New Year Countdown 2027</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; color: #fff; font-family: system-ui, Arial, sans-serif;
+    text-align: center; overflow: hidden;
+    background: radial-gradient(circle at 50% 15%, #392064 0, #160b31 38%, #070612 78%);
+  }
+  .stars, .stars::before, .stars::after {
+    position: fixed; inset: 0; pointer-events: none; content: "";
+    background-image: radial-gradient(#fff 1px, transparent 1.5px);
+    background-size: 73px 73px; opacity: .35;
+    animation: drift 35s linear infinite;
+  }
+  .stars::before { background-size: 113px 113px; opacity: .5; transform: translate(25px, 18px); }
+  .stars::after { background-size: 151px 151px; opacity: .25; transform: translate(-20px, 30px); }
+  @keyframes drift { to { transform: translateY(-73px); } }
+  main {
+    position: relative; width: min(760px, 100%); padding: clamp(28px, 6vw, 58px);
+    border: 1px solid rgba(220,190,255,.35); border-radius: 28px;
+    background: rgba(14, 8, 34, .76); box-shadow: 0 20px 80px #0008, 0 0 45px #a855f733;
+    backdrop-filter: blur(10px);
+  }
+  .eyebrow { color: #d9b8ff; letter-spacing: .22em; font-size: .78rem; font-weight: 700; }
+  h1 { margin: 12px 0 8px; font-size: clamp(2.5rem, 9vw, 5.5rem); line-height: 1; }
+  h1 span { color: #d9a8ff; text-shadow: 0 0 24px #b35cff88; }
+  .subtitle { color: #c9bfdc; margin: 16px 0 34px; }
+  .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .unit { padding: 20px 8px; border-radius: 18px; background: linear-gradient(145deg,#2a174b,#17102e); border: 1px solid #ffffff1c; }
+  .number { display: block; font-size: clamp(2rem, 7vw, 3.8rem); font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+  .label { color: #cbb7e7; text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
+  #message { display: none; font-size: clamp(2rem, 7vw, 4rem); color: #f0c7ff; font-weight: 800; margin: 25px 0; }
+  .footer { margin-top: 30px; color: #a99bbd; font-size: .85rem; }
+  @media (max-width: 480px) { .timer { gap: 7px; } .unit { padding: 15px 3px; } .label { font-size: .58rem; letter-spacing: .06em; } }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="eyebrow">A BRAND NEW BEGINNING</div>
+  <h1>NEW YEAR <span>2027</span></h1>
+  <p class="subtitle">The countdown to a year of new dreams, new adventures and new memories!</p>
+  <div class="timer" id="timer" aria-live="polite">
+    <div class="unit"><span class="number" id="days">00</span><span class="label">Days</span></div>
+    <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+    <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+    <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+  </div>
+  <div id="message">🎉 HAPPY NEW YEAR 2027! 🎉</div>
+  <div class="footer">Counting down to 1 January 2027 · Indian Standard Time</div>
+</main>
+<script>
+  // India Standard Time is UTC+05:30.
+  const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const ids = ["days", "hours", "minutes", "seconds"];
+  function update() {
+    const remaining = Math.max(0, target - Date.now());
+    const values = [
+      Math.floor(remaining / 86400000),
+      Math.floor((remaining % 86400000) / 3600000),
+      Math.floor((remaining % 3600000) / 60000),
+      Math.floor((remaining % 60000) / 1000)
+    ];
+    ids.forEach((id, i) => document.getElementById(id).textContent = String(values[i]).padStart(2, "0"));
+    if (remaining === 0) {
+      document.getElementById("timer").style.display = "none";
+      document.getElementById("message").style.display = "block";
+      document.querySelector(".subtitle").textContent = "May your year sparkle with happiness and possibilities!";
+    }
+  }
+  update();
+  setInterval(update, 1000);
+</script>
+</body>
+</html>
